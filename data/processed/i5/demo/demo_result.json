@@ -1,0 +1,198 @@
+{
+  "demo_id": "I5_minimal_demo_v1",
+  "chain": [
+    "scenario",
+    "calculation",
+    "independent_validation",
+    "export"
+  ],
+  "scenario_id": "edu_base_1x",
+  "artificial_enlargement": false,
+  "demo_scenario_recommended": "edu_base_1x",
+  "scenarios_sha256": "72a9474e0bdbdcfb3d889c5bf3223a2cc1361e935c61bc838b3bd5fb15c24e70",
+  "generated_at": "2026-12-01T20:17:26.218266+00:00",
+  "data_mode": {
+    "kind": "educational_reference",
+    "production_confirmed": false,
+    "set_id": "I5_scaling_v1",
+    "q_version": "q_v1_reference"
+  },
+  "constraints": {
+    "one_recipe_per_order": true,
+    "resource_balance": true,
+    "explicit_q_only": true,
+    "silent_q_fallback": false,
+    "ml": false,
+    "warm_start": false,
+    "time_budget_s": 120.0,
+    "stocks": {
+      "A": 1.0,
+      "B": 0.9,
+      "C": 1.1
+    }
+  },
+  "results": {
+    "resource_milp": {
+      "status": "optimal",
+      "raw_solver_status": 0,
+      "termination_reason": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "objective": 2.5,
+      "bound": 2.5,
+      "gap_abs": 0.0,
+      "gap_rel": 0.0,
+      "used_t": {
+        "A": 1.0,
+        "B": 0.8999999999999999,
+        "C": 1.1
+      },
+      "timings": {
+        "build_s": 3.650000144261867e-05,
+        "solve_s": 0.0022286000021267682,
+        "total_s": 0.0023745000071357936
+      },
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "export_plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "rejected_plan": null,
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "remaining_t": {
+          "A": 0.0,
+          "B": 1.1102230246251565e-16,
+          "C": 0.0
+        }
+      },
+      "independent_score": 2.5
+    },
+    "greedy_quality": {
+      "status": "feasible",
+      "raw_solver_status": null,
+      "termination_reason": "greedy_quality",
+      "plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "H"
+        }
+      ],
+      "objective": 2.35,
+      "bound": null,
+      "gap_abs": null,
+      "gap_rel": null,
+      "used_t": {
+        "A": 1.0,
+        "B": 0.8999999999999999,
+        "C": 1.1
+      },
+      "timings": {
+        "total_s": 7.480000203941017e-05
+      },
+      "message": null,
+      "export_plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "H"
+        }
+      ],
+      "rejected_plan": null,
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "remaining_t": {
+          "A": 0.0,
+          "B": 1.1102230246251565e-16,
+          "C": 0.0
+        }
+      },
+      "independent_score": 2.35
+    }
+  },
+  "summary": {
+    "milp_status": "optimal",
+    "milp_objective": 2.5,
+    "milp_plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "H"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "L"
+      }
+    ],
+    "milp_valid": true,
+    "greedy_status": "feasible",
+    "greedy_objective": 2.35,
+    "greedy_plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "H"
+      }
+    ],
+    "greedy_valid": true
+  }
+}

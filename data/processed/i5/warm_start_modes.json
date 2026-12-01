@@ -1,0 +1,113 @@
+{
+  "scope": "I5-K-13 three warm-start modes",
+  "generated_at": "2026-12-01T20:17:28.516838+00:00",
+  "scenario_id": "edu_base_1x",
+  "paused": false,
+  "starts": {
+    "heuristic_plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "H"
+      }
+    ],
+    "ml_plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "H"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "L"
+      }
+    ],
+    "ml_valid": true,
+    "heuristic_valid": true
+  },
+  "modes": {
+    "cold": {
+      "setSolution_status": null,
+      "run_status": "HighsStatus.kOk",
+      "model_status": "HighsModelStatus.kOptimal",
+      "plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "valid": true,
+      "objective": 2.5,
+      "wall_s": 0.0005250999965937808,
+      "mip_node_count": 0,
+      "mode": "cold"
+    },
+    "heuristic_warm": {
+      "setSolution_status": "HighsStatus.kOk",
+      "run_status": "HighsStatus.kOk",
+      "model_status": "HighsModelStatus.kOptimal",
+      "plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "valid": true,
+      "objective": 2.5,
+      "wall_s": 0.00015499998698942363,
+      "mip_node_count": 0,
+      "mode": "heuristic_warm"
+    },
+    "ml_warm": {
+      "setSolution_status": "HighsStatus.kOk",
+      "run_status": "HighsStatus.kOk",
+      "model_status": "HighsModelStatus.kOptimal",
+      "plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "valid": true,
+      "objective": 2.5,
+      "wall_s": 0.0003003000019816682,
+      "mip_node_count": 0,
+      "mode": "ml_warm"
+    }
+  },
+  "all_valid_optimal": true
+}

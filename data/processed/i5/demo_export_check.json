@@ -1,0 +1,35 @@
+{
+  "scope": "I5-K-06/07 demo clean run + export check",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "cli_exit0",
+      "passed": true,
+      "stdout": " \"H\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"L\"\n      }\n    ],\n    \"milp_valid\": true,\n    \"greedy_status\": \"feasible\",\n    \"greedy_objective\": 2.35,\n    \"greedy_plan\": [\n      {\n        \"order_id\": \"1\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"H\"\n      }\n    ],\n    \"greedy_valid\": true\n  }\n}\n"
+    },
+    {
+      "id": "export_exists",
+      "passed": true
+    },
+    {
+      "id": "has_data_mode",
+      "passed": true
+    },
+    {
+      "id": "has_constraints",
+      "passed": true
+    },
+    {
+      "id": "milp_full_plan",
+      "passed": true
+    },
+    {
+      "id": "no_partial_as_full",
+      "passed": true
+    },
+    {
+      "id": "md_export",
+      "passed": true
+    }
+  ]
+}

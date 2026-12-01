@@ -1,0 +1,67 @@
+{
+  "scope": "I5-K-12 start-plan ranking model",
+  "labels": "verified MILP plans on synthetic scaling instances",
+  "train_scenarios": [
+    "synth_base_2x",
+    "synth_base_4x",
+    "synth_base_8x"
+  ],
+  "test_scenarios": [
+    "edu_base_1x"
+  ],
+  "n_train_rows": 84,
+  "train_positive_rate": 0.5,
+  "train_accuracy_threshold_0_5": 1.0,
+  "demo_proposal": {
+    "plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "H"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "L"
+      }
+    ],
+    "details": [
+      {
+        "order_id": "1",
+        "recipe_id": "H",
+        "score": 0.8007162846945057
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L",
+        "score": 0.9736123634287172
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "L",
+        "score": 0.7518811202413198
+      }
+    ],
+    "valid": true,
+    "errors": [],
+    "milp_reference_plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "H"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "L"
+      }
+    ],
+    "milp_reference_objective": 2.5,
+    "match_milp": true
+  },
+  "feasible_start_rate_demo": 1.0
+}

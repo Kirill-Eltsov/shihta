@@ -1,0 +1,55 @@
+{
+  "scope": "I5-K-11 warm-start API confirmation via highspy",
+  "generated_at": "2026-12-01T20:17:26.989340+00:00",
+  "scenario_id": "edu_base_1x",
+  "solver": "highspy.Highs",
+  "highspy_version": "1.16.0",
+  "python": "3.13.3",
+  "scipy_milp_x0": false,
+  "heuristic_start": {
+    "method": "greedy_quality",
+    "plan": [
+      {
+        "order_id": "1",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "2",
+        "recipe_id": "L"
+      },
+      {
+        "order_id": "3",
+        "recipe_id": "H"
+      }
+    ],
+    "status": "feasible",
+    "valid": true,
+    "objective": 2.35
+  },
+  "setSolution_status": "HighsStatus.kOk",
+  "run_status": "HighsStatus.kOk",
+  "model_status_before": "HighsModelStatus.kNotset",
+  "model_status_after": "HighsModelStatus.kOptimal",
+  "mip_start_accepted": true,
+  "acceptance_note": "setSolution returned status; run completed; see journal fields.",
+  "result_plan": [
+    {
+      "order_id": "1",
+      "recipe_id": "H"
+    },
+    {
+      "order_id": "2",
+      "recipe_id": "L"
+    },
+    {
+      "order_id": "3",
+      "recipe_id": "L"
+    }
+  ],
+  "result_valid": true,
+  "result_objective_score": 2.5,
+  "info": {
+    "mip_node_count": 0,
+    "mip_dual_bound": -2.5
+  }
+}

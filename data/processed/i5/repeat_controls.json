@@ -1,0 +1,51 @@
+{
+  "scope": "I5-K-03 repeat selected runs",
+  "all_stable": true,
+  "rows": [
+    {
+      "scenario_id": "edu_base_1x",
+      "reps": 3,
+      "statuses": [
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "objectives": [
+        2.5,
+        2.5,
+        2.5
+      ],
+      "stable": true
+    },
+    {
+      "scenario_id": "synth_base_2x",
+      "reps": 3,
+      "statuses": [
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "objectives": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "stable": true
+    },
+    {
+      "scenario_id": "synth_deficit_2x",
+      "reps": 3,
+      "statuses": [
+        "infeasible",
+        "infeasible",
+        "infeasible"
+      ],
+      "objectives": [
+        null,
+        null,
+        null
+      ],
+      "stable": true
+    }
+  ]
+}

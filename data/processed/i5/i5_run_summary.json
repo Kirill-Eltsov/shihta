@@ -1,0 +1,63 @@
+{
+  "scope": "I5-K full contour",
+  "generated_at": "2026-12-01T20:17:28.577027+00:00",
+  "all_ok": true,
+  "steps": [
+    {
+      "script": "build_scaling_set.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\"out\": \"C:\\\\Users\\\\user\\\\Desktop\\\\shikhta-ml\\\\data\\\\processed\\\\i5\\\\scaling_scenarios_v1.json\", \"sha256\": \"72a9474e0bdbdcfb3d889c5bf3223a2cc1361e935c61bc838b3bd5fb15c24e70\", \"n\": 5, \"demo\": \"edu_base_1x\", \"ids\": [\"edu_base_1x\", \"synth_base_2x\", \"synth_base_4x\", \"synth_base_8x\", \"synth_deficit_2x\"]}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "run_scaling.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "    \"milp\": \"optimal\",\n      \"obj\": 5.0,\n      \"wall\": 0.0011\n    },\n    {\n      \"id\": \"synth_base_4x\",\n      \"milp\": \"optimal\",\n      \"obj\": 10.0,\n      \"wall\": 0.001\n    },\n    {\n      \"id\": \"synth_base_8x\",\n      \"milp\": \"optimal\",\n      \"obj\": 20.0,\n      \"wall\": 0.0013\n    },\n    {\n      \"id\": \"synth_deficit_2x\",\n      \"milp\": \"infeasible\",\n      \"obj\": null,\n      \"wall\": 0.0008\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "repeat_controls.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "  \"optimal\",\n        \"optimal\"\n      ],\n      \"objectives\": [\n        5.0,\n        5.0,\n        5.0\n      ],\n      \"stable\": true\n    },\n    {\n      \"scenario_id\": \"synth_deficit_2x\",\n      \"reps\": 3,\n      \"statuses\": [\n        \"infeasible\",\n        \"infeasible\",\n        \"infeasible\"\n      ],\n      \"objectives\": [\n        null,\n        null,\n        null\n      ],\n      \"stable\": true\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "demo_cli.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "der_id\": \"3\",\n        \"recipe_id\": \"L\"\n      }\n    ],\n    \"milp_valid\": true,\n    \"greedy_status\": \"feasible\",\n    \"greedy_objective\": 2.35,\n    \"greedy_plan\": [\n      {\n        \"order_id\": \"1\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"H\"\n      }\n    ],\n    \"greedy_valid\": true\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "check_demo_export.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "n}\\n\"\n    },\n    {\n      \"id\": \"export_exists\",\n      \"passed\": true\n    },\n    {\n      \"id\": \"has_data_mode\",\n      \"passed\": true\n    },\n    {\n      \"id\": \"has_constraints\",\n      \"passed\": true\n    },\n    {\n      \"id\": \"milp_full_plan\",\n      \"passed\": true\n    },\n    {\n      \"id\": \"no_partial_as_full\",\n      \"passed\": true\n    },\n    {\n      \"id\": \"md_export\",\n      \"passed\": true\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "warm_start_highspy.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms\nIncludes third-party software components, see THIRD_PARTY_NOTICES.md for full details\n{\n  \"out\": \"C:\\\\Users\\\\user\\\\Desktop\\\\shikhta-ml\\\\data\\\\processed\\\\i5\\\\warm_start_api.json\",\n  \"mip_start_accepted\": true,\n  \"obj\": 2.5,\n  \"valid\": true,\n  \"setSolution_status\": \"HighsStatus.kOk\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "train_start_model.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"model\": \"C:\\\\Users\\\\user\\\\Desktop\\\\shikhta-ml\\\\data\\\\processed\\\\i5\\\\start_model.json\",\n  \"report\": \"C:\\\\Users\\\\user\\\\Desktop\\\\shikhta-ml\\\\data\\\\processed\\\\i5\\\\start_model_report.json\",\n  \"valid_start\": true,\n  \"match_milp\": true,\n  \"acc_tr\": 1.0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "run_warm_start_modes.py",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "\\\\processed\\\\i5\\\\warm_start_modes.json\",\n  \"all_valid_optimal\": true,\n  \"summary\": {\n    \"cold\": {\n      \"obj\": 2.5,\n      \"valid\": true,\n      \"wall\": 0.0005,\n      \"nodes\": 0\n    },\n    \"heuristic_warm\": {\n      \"obj\": 2.5,\n      \"valid\": true,\n      \"wall\": 0.0002,\n      \"nodes\": 0\n    },\n    \"ml_warm\": {\n      \"obj\": 2.5,\n      \"valid\": true,\n      \"wall\": 0.0003,\n      \"nodes\": 0\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    }
+  ]
+}
