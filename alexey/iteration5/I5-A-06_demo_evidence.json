@@ -1,0 +1,302 @@
+{
+  "task": "I5-A-06 / 10559",
+  "source_commit": "d8218795bcb2c4130f43d1f431fd168f432a7218",
+  "analysis_commit": "5adc56fff05cb61c220981362091b9ef28a571e1",
+  "source_method": "git -c core.autocrlf=false archive --format=zip origin/main, extracted outside worktree",
+  "environment": {
+    "python": "3.15.2",
+    "numpy": "2.6.0rc1",
+    "scipy": "1.18.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "dependencies": "temporary pip --target directory"
+  },
+  "execution": {
+    "command": [
+      "python",
+      "scripts/iteration5/demo_cli.py"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout_ok": true,
+    "outputs_absent_before_run": true
+  },
+  "input": {
+    "path": "data/processed/i5/scaling_scenarios_v1.json",
+    "sha256": "72a9474e0bdbdcfb3d889c5bf3223a2cc1361e935c61bc838b3bd5fb15c24e70",
+    "matches_commit_bytes": true
+  },
+  "files": [
+    {
+      "path": "data/processed/i5/demo/demo_result.json",
+      "bytes": 4433,
+      "sha256": "a69063821d192d47d815edfa7022dd8e1384185d831a2b5847dc0dba6d91e99f",
+      "archived_sha256": "8923b0df2ecd09225e1030dabc8a69025e12302a839b07155b44bce13f398577"
+    },
+    {
+      "path": "data/processed/i5/demo/demo_result.md",
+      "bytes": 356,
+      "sha256": "d84e29866456b7099b9cb5c7d64801eb6df534ba5a3da8adf05fe9875b3d71ba",
+      "archived_sha256": "905c952f9fee4a8d0f760f3678b1dfa3e1ae26463b214c6d85a6cc40032c2fb9"
+    }
+  ],
+  "actual_json": {
+    "demo_id": "I5_minimal_demo_v1",
+    "chain": [
+      "scenario",
+      "calculation",
+      "independent_validation",
+      "export"
+    ],
+    "scenario_id": "edu_base_1x",
+    "artificial_enlargement": false,
+    "demo_scenario_recommended": "edu_base_1x",
+    "scenarios_sha256": "72a9474e0bdbdcfb3d889c5bf3223a2cc1361e935c61bc838b3bd5fb15c24e70",
+    "data_mode": {
+      "kind": "educational_reference",
+      "production_confirmed": false,
+      "set_id": "I5_scaling_v1",
+      "q_version": "q_v1_reference"
+    },
+    "constraints": {
+      "one_recipe_per_order": true,
+      "resource_balance": true,
+      "explicit_q_only": true,
+      "silent_q_fallback": false,
+      "ml": false,
+      "warm_start": false,
+      "time_budget_s": 120.0,
+      "stocks": {
+        "A": 1.0,
+        "B": 0.9,
+        "C": 1.1
+      }
+    },
+    "results": {
+      "resource_milp": {
+        "status": "optimal",
+        "raw_solver_status": 0,
+        "termination_reason": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "plan": [
+          {
+            "order_id": "1",
+            "recipe_id": "H"
+          },
+          {
+            "order_id": "2",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "3",
+            "recipe_id": "L"
+          }
+        ],
+        "objective": 2.5,
+        "bound": 2.5,
+        "gap_abs": 0.0,
+        "gap_rel": 0.0,
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "timings": {
+          "build_s": 0.0012998999955016188,
+          "solve_s": 0.011583200001041405,
+          "total_s": 0.01303619999816874
+        },
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "export_plan": [
+          {
+            "order_id": "1",
+            "recipe_id": "H"
+          },
+          {
+            "order_id": "2",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "3",
+            "recipe_id": "L"
+          }
+        ],
+        "rejected_plan": null,
+        "validation": {
+          "valid": true,
+          "errors": [],
+          "used_t": {
+            "A": 1.0,
+            "B": 0.8999999999999999,
+            "C": 1.1
+          },
+          "remaining_t": {
+            "A": 0.0,
+            "B": 1.1102230246251565e-16,
+            "C": 0.0
+          }
+        },
+        "independent_score": 2.5
+      },
+      "greedy_quality": {
+        "status": "feasible",
+        "raw_solver_status": null,
+        "termination_reason": "greedy_quality",
+        "plan": [
+          {
+            "order_id": "1",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "2",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "3",
+            "recipe_id": "H"
+          }
+        ],
+        "objective": 2.35,
+        "bound": null,
+        "gap_abs": null,
+        "gap_rel": null,
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "timings": {
+          "total_s": 7.960000220919028e-05
+        },
+        "message": null,
+        "export_plan": [
+          {
+            "order_id": "1",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "2",
+            "recipe_id": "L"
+          },
+          {
+            "order_id": "3",
+            "recipe_id": "H"
+          }
+        ],
+        "rejected_plan": null,
+        "validation": {
+          "valid": true,
+          "errors": [],
+          "used_t": {
+            "A": 1.0,
+            "B": 0.8999999999999999,
+            "C": 1.1
+          },
+          "remaining_t": {
+            "A": 0.0,
+            "B": 1.1102230246251565e-16,
+            "C": 0.0
+          }
+        },
+        "independent_score": 2.35
+      }
+    },
+    "summary": {
+      "milp_status": "optimal",
+      "milp_objective": 2.5,
+      "milp_plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "H"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "L"
+        }
+      ],
+      "milp_valid": true,
+      "greedy_status": "feasible",
+      "greedy_objective": 2.35,
+      "greedy_plan": [
+        {
+          "order_id": "1",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "2",
+          "recipe_id": "L"
+        },
+        {
+          "order_id": "3",
+          "recipe_id": "H"
+        }
+      ],
+      "greedy_valid": true
+    }
+  },
+  "actual_markdown": "# Demo export (edu_base_1x)\r\n\r\n- milp: optimal obj=2.5 valid=True\r\n- plan: [{'order_id': '1', 'recipe_id': 'H'}, {'order_id': '2', 'recipe_id': 'L'}, {'order_id': '3', 'recipe_id': 'L'}]\r\n- greedy: feasible obj=2.35 valid=True\r\n- greedy plan: [{'order_id': '1', 'recipe_id': 'L'}, {'order_id': '2', 'recipe_id': 'L'}, {'order_id': '3', 'recipe_id': 'H'}]\r\n",
+  "t06_sources_sha256": {
+    "alexey/validate_plan.py": "7ad27bd657b49c26ecdfebfea87fb924b1cfd0209786700d511cf5dc039ea3eb",
+    "alexey/score_plan.py": "cdee60b76cc90487c13f243ffc7a3d600098e2bc21f43fc405a2c0a3ccad364c"
+  },
+  "independent_checks": {
+    "resource_milp": {
+      "status": "optimal",
+      "plan_ordered": "H/L/L",
+      "objective_t06": 2.5,
+      "validation_t06": {
+        "valid": true,
+        "errors": [],
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "remaining_t": {
+          "A": 0.0,
+          "B": 1.1102230246251565e-16,
+          "C": 0.0
+        }
+      },
+      "matches_a04": true
+    },
+    "greedy_quality": {
+      "status": "feasible",
+      "plan_ordered": "L/L/H",
+      "objective_t06": 2.35,
+      "validation_t06": {
+        "valid": true,
+        "errors": [],
+        "used_t": {
+          "A": 1.0,
+          "B": 0.8999999999999999,
+          "C": 1.1
+        },
+        "remaining_t": {
+          "A": 0.0,
+          "B": 1.1102230246251565e-16,
+          "C": 0.0
+        }
+      },
+      "matches_a04": true
+    }
+  },
+  "exhaustive_assignment_objectives": {
+    "H/H/H": null,
+    "H/H/L": null,
+    "H/L/H": null,
+    "H/L/L": 2.5,
+    "L/H/H": null,
+    "L/H/L": 2.35,
+    "L/L/H": 2.35,
+    "L/L/L": null
+  },
+  "comparison_a05": {
+    "path": "alexey/iteration5/I5-A-05_final_results.md",
+    "scenario_row_matches": true,
+    "absolute_advantage": 0.15,
+    "greedy_gap_to_bound_percent": 6.38
+  }
+}
