@@ -1,0 +1,38 @@
+{
+  "protocol_id": "I5-A-14-v1",
+  "a13_commit": "0b3e398b816a78eb5c27b5b90dccbbd4afcd2179",
+  "kirill_commit": "d8218795bcb2c4130f43d1f431fd168f432a7218",
+  "fixture_sha256_lf": "6230934bd8172dc929126679a1fa58ea9b370965bc900b0ff95c6594be90de8e",
+  "model_sha256": "e5635c605f3aeb33435236c195e04913b36f615ed0ee583a5114c8bffa5fe475",
+  "budget_s": 1.0,
+  "repetitions": 12,
+  "quality_rule": "99.5% of the exhaustive A13 optimum; absolute comparison tolerance 1e-8",
+  "scenarios": [
+    {"id": "a13_relaxed", "target": 3.29345},
+    {"id": "a13_b_constrained", "target": 3.22778},
+    {"id": "a13_c_constrained", "target": 3.21584},
+    {"id": "a13_fixed_order_deficit", "target": null}
+  ],
+  "mode_orders": [
+    ["cold", "heuristic", "ml"],
+    ["cold", "ml", "heuristic"],
+    ["heuristic", "cold", "ml"],
+    ["heuristic", "ml", "cold"],
+    ["ml", "cold", "heuristic"],
+    ["ml", "heuristic", "cold"]
+  ],
+  "schedule": "Repetition outer loop; fixture scenario order; mode order indexed by (repetition - 1 + scenario index) modulo 6. No discarded runs or warmup measurements.",
+  "failure_policy": "Retain each scheduled run. Empty, invalid or rejected starts fall back to a fresh unseeded solve; their cost is charged. A generator exception is recorded and also falls back. Other exceptions are recorded as failed runs. Overruns are retained; final metrics observed outside budget are unavailable at budget.",
+  "clock": "perf_counter_ns from before fresh case construction through final solution extraction and independent validation. Charge model setup, start generation and submission. Load immutable inputs, modules and model once per session. Set solver time_limit to remaining time before run. Use callback interrupt where available; no external hard termination. Report any overrun.",
+  "event_policy": "Validate vectors from HiGHS MIP improving incumbent callback. Timestamp callback entry, not proposal or setSolution. If only final valid solution is observed, record an upper bound on event time, not an exact callback time. Compare paired exact callback times only and report missing pairs.",
+  "statistics": "Pair by scenario and repetition. Report median and min/max of differences in milliseconds (ML minus comparator); report positive/negative/zero counts. Do not impute missing values or claim speedup from this single small family.",
+  "solver_options": {
+    "threads": 1,
+    "random_seed": 0,
+    "presolve": "on",
+    "mip_rel_gap": 0.0,
+    "mip_abs_gap": 0.0,
+    "output_flag": true,
+    "log_to_console": false
+  }
+}
