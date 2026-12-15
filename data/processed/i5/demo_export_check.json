@@ -3,13 +3,25 @@
   "all_passed": true,
   "checks": [
     {
+      "id": "reject_incomplete_plan",
+      "passed": true,
+      "direct_valid": false,
+      "direct_errors": [
+        "order_count:2:0",
+        "order_count:3:0"
+      ],
+      "export_status": "invalid_plan",
+      "export_plan_is_none": true
+    },
+    {
       "id": "cli_exit0",
       "passed": true,
-      "stdout": " \"H\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"L\"\n      }\n    ],\n    \"milp_valid\": true,\n    \"greedy_status\": \"feasible\",\n    \"greedy_objective\": 2.35,\n    \"greedy_plan\": [\n      {\n        \"order_id\": \"1\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"H\"\n      }\n    ],\n    \"greedy_valid\": true\n  }\n}\n"
+      "stdout": "31fd168f432a7218\",\n  \"environment\": {\n    \"python\": \"3.13.3\",\n    \"platform\": \"Windows-10-10.0.19045-SP0\",\n    \"numpy\": \"2.3.3\",\n    \"scipy\": \"1.16.3\"\n  },\n  \"summary\": {\n    \"milp_status\": \"optimal\",\n    \"milp_objective\": 2.5,\n    \"milp_plan\": [\n      {\n        \"order_id\": \"1\",\n        \"recipe_id\": \"H\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"L\"\n      }\n    ],\n    \"milp_valid\": true,\n    \"greedy_status\": \"feasible\",\n    \"greedy_objective\": 2.35,\n    \"greedy_plan\": [\n      {\n        \"order_id\": \"1\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"2\",\n        \"recipe_id\": \"L\"\n      },\n      {\n        \"order_id\": \"3\",\n        \"recipe_id\": \"H\"\n      }\n    ],\n    \"greedy_valid\": true\n  }\n}\n"
     },
     {
       "id": "export_exists",
-      "passed": true
+      "passed": true,
+      "out": "C:\\Users\\user\\AppData\\Local\\Temp\\i5_demo_out_g1ipszmy"
     },
     {
       "id": "has_data_mode",
@@ -20,7 +32,15 @@
       "passed": true
     },
     {
+      "id": "has_revision_and_env",
+      "passed": true
+    },
+    {
       "id": "milp_full_plan",
+      "passed": true
+    },
+    {
+      "id": "greedy_full_plan",
       "passed": true
     },
     {
@@ -30,6 +50,11 @@
     {
       "id": "md_export",
       "passed": true
+    },
+    {
+      "id": "md_content",
+      "passed": true,
+      "missing": []
     }
   ]
 }

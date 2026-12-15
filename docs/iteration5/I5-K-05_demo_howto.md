@@ -3,6 +3,24 @@
 Исполнитель: Кирилл Ельцов  
 Битрикс №10557
 
+## Проверенные версии зависимостей
+
+Контрольный прогон выполнен на:
+
+| Пакет | Версия |
+|-------|--------|
+| Python | 3.13.3 |
+| numpy | 2.3.3 |
+| scipy | 1.16.3 |
+
+Минимум: Python 3.13+, `numpy`, `scipy`. Для изолированной среды:
+
+```bash
+python -m pip install "numpy==2.3.3" "scipy==1.16.3"
+```
+
+При сверке SHA-256 входных JSON сохраняйте LF (`git -c core.autocrlf=false archive …`): смена окончаний строк меняет хеш при тех же данных.
+
 ## Как запустить
 
 Из корня репозитория:
@@ -19,15 +37,32 @@ python scripts/iteration5/demo_cli.py
 python scripts/iteration5/demo_cli.py --scenario edu_base_1x --out data/processed/i5/demo
 ```
 
-Требования: Python 3.13+, `numpy`, `scipy`.
+### Чистый запуск с пустым каталогом выгрузки
+
+В репозитории уже лежат примеры `demo_result.*`. Чтобы отличить новый прогон от сохранённых образцов:
+
+1. Укажите **пустой** каталог `--out` (или временный):
+
+```bash
+python scripts/iteration5/demo_cli.py --out %TEMP%\i5_demo_clean
+```
+
+2. Либо запустите штатную проверку — она сама создаёт временный пустой каталог и сверяет выгрузку:
+
+```bash
+python scripts/iteration5/check_demo_export.py
+```
+
+Перед проверкой CLI старые файлы в `data/processed/i5/demo/` не используются как критерий успеха: критерий — свежий `--out`.
 
 ## Что получите
 
-- `data/processed/i5/demo/demo_result.json` — полный результат с режимом данных и ограничениями
-- `data/processed/i5/demo/demo_result.md` — краткая выгрузка
+- `demo_result.json` — полный результат: `data_mode`, ограничения, оба плана, `source_revision`, `environment`
+- `demo_result.md` — краткая выгрузка со статусами, целями, планами, режимом и ревизией
 
-Ожидаемый итог на `edu_base_1x`: MILP `optimal` 2.50 (H/L/L), greedy `feasible` 2.35.
+Ожидаемый итог на `edu_base_1x`: MILP `optimal` 2.50 (H/L/L), greedy `feasible` 2.35 (L/L/H).
 
 ## Критерии
 
 - [x] Есть понятная инструкция запуска минимальной демонстрации
+- [x] Зафиксированы проверенные версии зависимостей и способ запуска с пустым `--out`

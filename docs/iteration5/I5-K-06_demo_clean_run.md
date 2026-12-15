@@ -11,8 +11,10 @@
 python scripts/iteration5/check_demo_export.py
 ```
 
-Перед запуском очищаются старые `demo_result.*`, затем CLI запускается заново.  
-`all_passed=true`: exit0, export, data_mode, constraints, полный план, md-выгрузка.
+Скрипт создаёт **пустой** временный `--out`, запускает CLI и сверяет выгрузку.  
+Сохранённые в репозитории `data/processed/i5/demo/demo_result.*` — образцы; критерий успеха — свежий каталог.
+
+`all_passed=true`: exit0, export, data_mode, constraints, revision/env, полный план MILP, полный план greedy, md-выгрузка и содержимое MD, отрицательный тест неполного плана.
 
 ## Критерии
 

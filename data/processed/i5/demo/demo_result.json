@@ -10,7 +10,14 @@
   "artificial_enlargement": false,
   "demo_scenario_recommended": "edu_base_1x",
   "scenarios_sha256": "72a9474e0bdbdcfb3d889c5bf3223a2cc1361e935c61bc838b3bd5fb15c24e70",
-  "generated_at": "2026-12-01T20:17:26.218266+00:00",
+  "source_revision": "d8218795bcb2c4130f43d1f431fd168f432a7218",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3"
+  },
+  "generated_at": "2026-12-15T19:35:48.174598+00:00",
   "data_mode": {
     "kind": "educational_reference",
     "production_confirmed": false,
@@ -60,9 +67,9 @@
         "C": 1.1
       },
       "timings": {
-        "build_s": 3.650000144261867e-05,
-        "solve_s": 0.0022286000021267682,
-        "total_s": 0.0023745000071357936
+        "build_s": 3.840000135824084e-05,
+        "solve_s": 0.0021072000090498477,
+        "total_s": 0.002258300024550408
       },
       "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
       "export_plan": [
@@ -124,7 +131,7 @@
         "C": 1.1
       },
       "timings": {
-        "total_s": 7.480000203941017e-05
+        "total_s": 7.380000897683203e-05
       },
       "message": null,
       "export_plan": [
