@@ -7,8 +7,8 @@
 
 | Поле | Значение |
 |------|----------|
-| Freeze revision | **заполняется полным SHA коммита публикации K09/K10** (поле `FREEZE_SHA` ниже обновляется сразу после push) |
-| FREEZE_SHA | `PENDING_AFTER_PUSH` |
+| Freeze revision | полный SHA комплекта K09/K10 на `origin/main` |
+| FREEZE_SHA | `7c83f735d25f8cd46e4329045590f31f7f12ac59` |
 | Предшественник по демо/масштабу | `d8218795bcb2c4130f43d1f431fd168f432a7218` |
 | Перечень файлов | `docs/iteration5/I5-K-09_version_freeze_kit.md` |
 
