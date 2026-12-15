@@ -1,0 +1,42 @@
+{
+  "family_id": "a13_heterogeneous_four_orders_v1",
+  "source_commit": "d8218795bcb2c4130f43d1f431fd168f432a7218",
+  "model_sha256": "e5635c605f3aeb33435236c195e04913b36f615ed0ee583a5114c8bffa5fe475",
+  "q_version": "a13_holdout_q_v1",
+  "orders": {
+    "P1": {"demand_t": 0.8, "candidates": ["W", "X", "Y"]},
+    "P2": {"demand_t": 1.3, "candidates": ["X", "Y"]},
+    "P3": {"demand_t": 0.6, "candidates": ["W", "Y"]},
+    "P4": {"demand_t": 1.1, "candidates": ["W"]}
+  },
+  "recipes": {
+    "W": {"usage_t_per_t": {"A": 0.55, "B": 0.25, "C": 0.20}},
+    "X": {"usage_t_per_t": {"A": 0.20, "B": 0.50, "C": 0.30}},
+    "Y": {"usage_t_per_t": {"A": 0.25, "B": 0.20, "C": 0.55}}
+  },
+  "q": [
+    {"order_id": "P1", "recipe_id": "W", "value": 0.88},
+    {"order_id": "P1", "recipe_id": "X", "value": 0.93},
+    {"order_id": "P1", "recipe_id": "Y", "value": 0.79},
+    {"order_id": "P2", "recipe_id": "X", "value": 0.86},
+    {"order_id": "P2", "recipe_id": "Y", "value": 0.84},
+    {"order_id": "P3", "recipe_id": "W", "value": 0.78},
+    {"order_id": "P3", "recipe_id": "Y", "value": 0.91},
+    {"order_id": "P4", "recipe_id": "W", "value": 0.82}
+  ],
+  "instances": [
+    {"scenario_id": "a13_relaxed", "stocks": {"A": 1.8, "B": 1.6, "C": 1.8}},
+    {"scenario_id": "a13_b_constrained", "stocks": {"A": 1.8, "B": 1.05, "C": 1.8}},
+    {"scenario_id": "a13_c_constrained", "stocks": {"A": 1.4, "B": 1.6, "C": 1.15}},
+    {"scenario_id": "a13_fixed_order_deficit", "stocks": {"A": 0.60, "B": 1.6, "C": 1.8}}
+  ],
+  "solver_options": {
+    "output_flag": false,
+    "threads": 1,
+    "random_seed": 0,
+    "time_limit": 120.0,
+    "presolve": "on",
+    "mip_rel_gap": 0.0,
+    "mip_abs_gap": 0.0
+  }
+}
