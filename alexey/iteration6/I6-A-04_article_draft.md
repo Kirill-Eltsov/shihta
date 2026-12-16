@@ -158,7 +158,9 @@ python scripts/iteration5/demo_cli.py --out g4_demo_output
 
 Для команды показа использовать пустой каталог вывода. Ожидаются `demo_result.json` и `demo_result.md`. В независимой проверке G4 прошли 11 из 11 проверок, включая `reject_incomplete_plan`. На `edu_base_1x` получены MILP `optimal`, H/L/L, 2,50 балла·т и жадный `feasible`, L/L/H, 2,35 балла·т. [Решение G4 и хеши выгрузок](../iteration5/I5-A-10_g4_decision.md)
 
-Для повтора серий по К03 используются `python scripts/iteration4/run_primary_series.py`, `python scripts/iteration5/run_scaling.py` и `python scripts/iteration5/repeat_controls.py` в отдельной копии, поскольку они записывают выходные журналы. Исторические журналы относятся к публикациям `1596f7c` и `d821879`. В А08 повторены вычислительные итоги на их зафиксированных входах. Для А14 следуют отдельной инструкции с highspy 1.16.1, Python 3.15.2 и фиксированным протоколом того опыта. [Сверка А08](../iteration5/I5-A-08_consistency_review.md) · [Протокол А14](../iteration5/I5-A-14_protocol.json) · [Команды А14](../iteration5/I5-A-14_ml_benefit.md)
+Для повтора серий по К03 используются `python scripts/iteration4/run_primary_series.py`, `python scripts/iteration5/run_scaling.py` и `python scripts/iteration5/repeat_controls.py` в отдельной копии, поскольку они записывают выходные журналы. Исторические журналы относятся к публикациям `1596f7c` и `d821879`. В А08 повторены вычислительные итоги на их зафиксированных входах. [Сверка А08](../iteration5/I5-A-08_consistency_review.md)
+
+**Среда протокола А14.** Сравнение стартов выполнено на Windows 10 с Python 3.15.2, highspy 1.16.1, HiGHS 1.16.1, NumPy 2.6.0rc1 и SciPy 1.18.1. Эти версии относятся к отдельному эксперименту А14. Для проверки основного контура G4 применяются версии из абзаца о контрольном запуске G4. [Протокол А14](../iteration5/I5-A-14_protocol.json) · [Команды А14](../iteration5/I5-A-14_ml_benefit.md)
 
 ## Заключение
 
